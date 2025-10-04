@@ -162,85 +162,106 @@ npx noormme watch --notify`
       <SocialProofBanner />
 
       {/* Navigation */}
-      <nav className="fixed top-8 w-full bg-white/80 backdrop-blur-md border-b border-gray-200 z-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-orange-500 rounded-lg flex items-center justify-center">
-                <Database className="w-5 h-5 text-white" />
+      <nav className="fixed top-4 left-4 right-4 z-50">
+        <div className="glass rounded-2xl border border-white/20 shadow-2xl">
+          <div className="container-fluid">
+            <div className="flex justify-between items-center h-16">
+              <div className="flex items-center space-x-3">
+                <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-accent-500 rounded-xl flex items-center justify-center shadow-lg">
+                  <Database className="w-6 h-6 text-white" />
+                </div>
+                <span className="text-2xl font-bold gradient-text tracking-tight">NOORMME</span>
               </div>
-              <span className="text-xl font-bold gradient-text">NOORMME</span>
-            </div>
-            <div className="hidden md:flex items-center space-x-8">
-              <a href="#features" className="text-gray-600 hover:text-gray-900">Features</a>
-              <a href="#cli" className="text-gray-600 hover:text-gray-900">CLI</a>
-              <a href="#docs" className="text-gray-600 hover:text-gray-900">Docs</a>
-              <a href="#faq" className="text-gray-600 hover:text-gray-900">FAQ</a>
-            </div>
-            <div className="flex items-center space-x-4">
-              <a 
-                href="https://github.com/cardsorting/noormme" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="btn-outline"
-              >
-                <Github className="w-4 h-4 mr-2" />
-                GitHub
-              </a>
-              <button className="btn-primary">
-                <Download className="w-4 h-4 mr-2" />
-                Install
-              </button>
+              <div className="hidden lg:flex items-center space-x-8">
+                <a href="#features" className="nav-link">Features</a>
+                <a href="#cli" className="nav-link">CLI</a>
+                <a href="#docs" className="nav-link">Docs</a>
+                <a href="#faq" className="nav-link">FAQ</a>
+              </div>
+              <div className="flex items-center space-x-3">
+                <a 
+                  href="https://github.com/cardsorting/noormme" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="btn btn-outline btn-sm"
+                >
+                  <Github className="w-4 h-4 mr-2" />
+                  GitHub
+                </a>
+                <button className="btn btn-primary btn-sm glow">
+                  <Download className="w-4 h-4 mr-2" />
+                  Install
+                </button>
+              </div>
             </div>
           </div>
         </div>
       </nav>
 
       {/* Hero Section */}
-      <section className="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-padding relative overflow-hidden">
+        <div className="absolute inset-0 mesh-gradient opacity-30"></div>
+        <div className="container-fluid relative z-10">
           <div className="text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="mb-8"
+              className="mb-12"
             >
-              <div className="inline-flex items-center px-4 py-2 rounded-full bg-blue-50 text-blue-700 text-sm font-medium mb-6">
-                <Rocket className="w-4 h-4 mr-2" />
+              <motion.div 
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                className="inline-flex items-center px-6 py-3 rounded-full glass border border-brand-200/50 text-brand-700 text-sm font-semibold mb-8 shadow-lg"
+              >
+                <Rocket className="w-5 h-5 mr-3 animate-float" />
                 The NO-ORM for Normies
-              </div>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-6">
-                <span className="gradient-text">SQLite automation</span>
-                <br />
-                so simple, even normies can use it
-              </h1>
-              <p className="text-xl text-gray-600 max-w-3xl mx-auto mb-8">
-                Because who needs an ORM when you can have <strong>NO-ORM</strong>? 
+              </motion.div>
+              <motion.h1 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.3 }}
+                className="mb-8"
+              >
+                <span className="gradient-text block">SQLite automation</span>
+                <span className="block text-foreground">so simple, even normies can use it</span>
+              </motion.h1>
+              <motion.p 
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.4 }}
+                className="text-xl text-muted-foreground max-w-4xl mx-auto mb-12 leading-relaxed"
+              >
+                Because who needs an ORM when you can have <strong className="text-foreground">NO-ORM</strong>? 
                 Built on Kysely&apos;s type-safe foundation, NOORMME is database automation for the rest of us.
-              </p>
+              </motion.p>
             </motion.div>
 
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center mb-12"
+              transition={{ duration: 0.8, delay: 0.5 }}
+              className="flex flex-col sm:flex-row gap-6 justify-center mb-16"
             >
-              <button
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => trackCTAClick('hero_get_started')}
-                className="btn-primary text-lg px-8 py-4 glow"
+                className="btn btn-primary btn-xl glow shadow-2xl"
               >
-                <Play className="w-5 h-5 mr-2" />
+                <Play className="w-6 h-6 mr-3" />
                 Get Started in 30 Seconds
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
                 onClick={() => trackCTAClick('hero_cli_demo')}
-                className="btn-outline text-lg px-8 py-4"
+                className="btn btn-outline btn-xl shadow-lg"
               >
-                <Terminal className="w-5 h-5 mr-2" />
+                <Terminal className="w-6 h-6 mr-3" />
                 Try CLI Demo
-              </button>
+              </motion.button>
             </motion.div>
 
             {/* Popularity Indicators */}
@@ -257,25 +278,37 @@ npx noormme watch --notify`
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="flex flex-wrap justify-center gap-4 mb-8"
+              transition={{ duration: 0.8, delay: 0.7 }}
+              className="flex flex-wrap justify-center gap-4 mb-12"
             >
-              <div className="flex items-center px-4 py-2 bg-white rounded-lg shadow-sm border">
-                <Star className="w-4 h-4 text-yellow-500 mr-2" />
-                <span className="text-sm font-medium">npm version</span>
-              </div>
-              <div className="flex items-center px-4 py-2 bg-white rounded-lg shadow-sm border">
-                <Shield className="w-4 h-4 text-green-500 mr-2" />
-                <span className="text-sm font-medium">MIT License</span>
-              </div>
-              <div className="flex items-center px-4 py-2 bg-white rounded-lg shadow-sm border">
-                <Code className="w-4 h-4 text-blue-500 mr-2" />
-                <span className="text-sm font-medium">TypeScript 5.9</span>
-              </div>
-              <div className="flex items-center px-4 py-2 bg-white rounded-lg shadow-sm border">
-                <Database className="w-4 h-4 text-purple-500 mr-2" />
-                <span className="text-sm font-medium">Node.js ≥20</span>
-              </div>
+              <motion.div 
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="flex items-center px-6 py-3 glass rounded-xl shadow-lg border border-white/20 interactive-card"
+              >
+                <Star className="w-5 h-5 text-accent-500 mr-3" />
+                <span className="text-sm font-semibold">npm version</span>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="flex items-center px-6 py-3 glass rounded-xl shadow-lg border border-white/20 interactive-card"
+              >
+                <Shield className="w-5 h-5 text-success-500 mr-3" />
+                <span className="text-sm font-semibold">MIT License</span>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="flex items-center px-6 py-3 glass rounded-xl shadow-lg border border-white/20 interactive-card"
+              >
+                <Code className="w-5 h-5 text-brand-500 mr-3" />
+                <span className="text-sm font-semibold">TypeScript 5.9</span>
+              </motion.div>
+              <motion.div 
+                whileHover={{ scale: 1.05, y: -2 }}
+                className="flex items-center px-6 py-3 glass rounded-xl shadow-lg border border-white/20 interactive-card"
+              >
+                <Database className="w-5 h-5 text-purple-500 mr-3" />
+                <span className="text-sm font-semibold">Node.js ≥20</span>
+              </motion.div>
             </motion.div>
 
             {/* Early Adopter Badge */}
@@ -292,37 +325,58 @@ npx noormme watch --notify`
       </section>
 
       {/* Philosophy Section */}
-      <section className="py-16 bg-gradient-to-r from-blue-50 to-orange-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-5xl font-bold mb-6">
-              🎭 The NO-ORM Philosophy
+      <section className="section-padding relative">
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-50 via-accent-50 to-brand-50"></div>
+        <div className="container-fluid relative z-10">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="mb-12">
+              <span className="gradient-text">🎭 The NO-ORM Philosophy</span>
             </h2>
-            <div className="max-w-4xl mx-auto">
-              <div className="bg-white rounded-2xl p-8 shadow-lg">
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="text-left">
-                    <h3 className="text-xl font-semibold text-red-600 mb-4">
+            <div className="max-w-5xl mx-auto">
+              <div className="card glass border-0 shadow-2xl p-12">
+                <div className="grid md:grid-cols-2 gap-12">
+                  <motion.div 
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: 0.2 }}
+                    viewport={{ once: true }}
+                    className="text-left"
+                  >
+                    <h3 className="text-2xl font-bold text-error-600 mb-6 flex items-center">
+                      <XCircle className="w-6 h-6 mr-3" />
                       Traditional ORMs say:
                     </h3>
-                    <p className="text-gray-600 italic">
+                    <p className="text-muted-foreground text-lg italic leading-relaxed">
                       &ldquo;Learn our abstractions, fight our quirks, debug our magic.&rdquo;
                     </p>
-                  </div>
-                  <div className="text-left">
-                    <h3 className="text-xl font-semibold text-green-600 mb-4">
+                  </motion.div>
+                  <motion.div 
+                    initial={{ opacity: 0, x: 20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.6, delay: 0.4 }}
+                    viewport={{ once: true }}
+                    className="text-left"
+                  >
+                    <h3 className="text-2xl font-bold text-success-600 mb-6 flex items-center">
+                      <CheckCircle className="w-6 h-6 mr-3" />
                       NOORMME says:
                     </h3>
-                    <p className="text-gray-600 font-medium">
+                    <p className="text-foreground text-lg font-semibold leading-relaxed">
                       &ldquo;Your database already exists. Let&apos;s just use it.&rdquo;
                     </p>
-                  </div>
+                  </motion.div>
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               "NO manual entity definitions",
               "NO hand-written types", 
@@ -334,12 +388,14 @@ npx noormme watch --notify`
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="flex items-center p-4 bg-white rounded-lg shadow-sm"
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.02, y: -2 }}
+                className="flex items-center p-6 card shadow-lg hover:shadow-xl transition-all duration-300 interactive-card"
               >
-                <CheckCircle className="w-5 h-5 text-green-500 mr-3 flex-shrink-0" />
-                <span className="text-gray-700">{item}</span>
+                <CheckCircle className="w-6 h-6 text-success-500 mr-4 flex-shrink-0" />
+                <span className="text-foreground font-medium">{item}</span>
               </motion.div>
             ))}
           </div>
@@ -403,26 +459,39 @@ npx noormme watch --notify`
       </section>
 
       {/* Features Grid */}
-      <section className="py-16 bg-gray-50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-5xl font-bold mb-6">
-              🎯 Core Automation Features
+      <section className="section-padding bg-muted/30">
+        <div className="container-fluid">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="mb-6">
+              <span className="gradient-text">🎯 Core Automation Features</span>
             </h2>
-          </div>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Everything you need to automate your SQLite database, without the complexity of traditional ORMs.
+            </p>
+          </motion.div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
             {features.map((feature, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-white rounded-xl p-6 shadow-sm hover:shadow-lg transition-shadow"
+                viewport={{ once: true }}
+                whileHover={{ scale: 1.05, y: -5 }}
+                className="card p-8 shadow-lg hover:shadow-2xl transition-all duration-300 interactive-card group"
               >
-                <feature.icon className="w-12 h-12 text-blue-500 mb-4" />
-                <h3 className="text-xl font-semibold mb-3">{feature.title}</h3>
-                <p className="text-gray-600">{feature.description}</p>
+                <div className="w-16 h-16 bg-gradient-to-br from-brand-500 to-accent-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                  <feature.icon className="w-8 h-8 text-white" />
+                </div>
+                <h3 className="text-xl font-bold mb-4 text-foreground">{feature.title}</h3>
+                <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
               </motion.div>
             ))}
           </div>
@@ -430,39 +499,71 @@ npx noormme watch --notify`
       </section>
 
       {/* Code Example */}
-      <section className="py-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl lg:text-5xl font-bold mb-6">
-              ⚡ Get Started in 30 Seconds
+      <section className="section-padding">
+        <div className="container-fluid">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="mb-6">
+              <span className="gradient-text">⚡ Get Started in 30 Seconds</span>
             </h2>
-          </div>
+            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+              Three simple steps to transform your existing SQLite database into a fully automated, type-safe development experience.
+            </p>
+          </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <h3 className="text-2xl font-semibold mb-6">1. Install</h3>
-              <div className="relative">
-                <div className="code-block">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-gray-400">Terminal</span>
-                    <button 
-                      onClick={() => copyToClipboard('npm install noormme', 'install')}
-                      className="text-gray-400 hover:text-white"
-                    >
-                      {copiedCode === 'install' ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    </button>
+          <div className="grid lg:grid-cols-2 gap-16 items-start">
+            <div className="space-y-12">
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.1 }}
+                viewport={{ once: true }}
+              >
+                <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
+                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">1</span>
+                  Install
+                </h3>
+                <div className="relative group">
+                  <div className="code-block">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-muted-foreground text-sm font-medium">Terminal</span>
+                      <motion.button 
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={() => copyToClipboard('npm install noormme', 'install')}
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        {copiedCode === 'install' ? <CheckCircle className="w-5 h-5 text-success-500" /> : <Copy className="w-5 h-5" />}
+                      </motion.button>
+                    </div>
+                    <code className="text-lg">npm install noormme</code>
                   </div>
-                  <code>npm install noormme</code>
                 </div>
-              </div>
+              </motion.div>
 
-              <h3 className="text-2xl font-semibold mb-6 mt-8">2. Connect to Your Database</h3>
-              <div className="relative">
-                <div className="code-block">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-gray-400">TypeScript</span>
-                    <button 
-                      onClick={() => copyToClipboard(`import { NOORMME } from 'noormme'
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.2 }}
+                viewport={{ once: true }}
+              >
+                <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
+                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">2</span>
+                  Connect to Your Database
+                </h3>
+                <div className="relative group">
+                  <div className="code-block">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-muted-foreground text-sm font-medium">TypeScript</span>
+                      <motion.button 
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={() => copyToClipboard(`import { NOORMME } from 'noormme'
 
 const db = new NOORMME({
   dialect: 'sqlite',
@@ -472,12 +573,12 @@ const db = new NOORMME({
 })
 
 await db.initialize()`, 'connect')}
-                      className="text-gray-400 hover:text-white"
-                    >
-                      {copiedCode === 'connect' ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    </button>
-                  </div>
-                  <pre>{`import { NOORMME } from 'noormme'
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        {copiedCode === 'connect' ? <CheckCircle className="w-5 h-5 text-success-500" /> : <Copy className="w-5 h-5" />}
+                      </motion.button>
+                    </div>
+                    <pre className="text-sm leading-relaxed">{`import { NOORMME } from 'noormme'
 
 const db = new NOORMME({
   dialect: 'sqlite',
@@ -487,16 +588,28 @@ const db = new NOORMME({
 })
 
 await db.initialize()`}</pre>
+                  </div>
                 </div>
-              </div>
+              </motion.div>
 
-              <h3 className="text-2xl font-semibold mb-6 mt-8">3. Start Using Auto-Generated Repositories</h3>
-              <div className="relative">
-                <div className="code-block">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-gray-400">TypeScript</span>
-                    <button 
-                      onClick={() => copyToClipboard(`// NOORMME automatically discovers your 'users' table
+              <motion.div
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ duration: 0.6, delay: 0.3 }}
+                viewport={{ once: true }}
+              >
+                <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
+                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">3</span>
+                  Start Using Auto-Generated Repositories
+                </h3>
+                <div className="relative group">
+                  <div className="code-block">
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-muted-foreground text-sm font-medium">TypeScript</span>
+                      <motion.button 
+                        whileHover={{ scale: 1.1 }}
+                        whileTap={{ scale: 0.9 }}
+                        onClick={() => copyToClipboard(`// NOORMME automatically discovers your 'users' table
 const userRepo = db.getRepository('users')
 
 // All methods are auto-generated with full TypeScript support
@@ -509,12 +622,12 @@ const newUser = await userRepo.create({
   name: 'Jane Doe',
   email: 'jane@example.com'
 })`, 'usage')}
-                      className="text-gray-400 hover:text-white"
-                    >
-                      {copiedCode === 'usage' ? <CheckCircle className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
-                    </button>
-                  </div>
-                  <pre>{`// NOORMME automatically discovers your 'users' table
+                        className="text-muted-foreground hover:text-foreground transition-colors"
+                      >
+                        {copiedCode === 'usage' ? <CheckCircle className="w-5 h-5 text-success-500" /> : <Copy className="w-5 h-5" />}
+                      </motion.button>
+                    </div>
+                    <pre className="text-sm leading-relaxed">{`// NOORMME automatically discovers your 'users' table
 const userRepo = db.getRepository('users')
 
 // All methods are auto-generated with full TypeScript support
@@ -527,13 +640,20 @@ const newUser = await userRepo.create({
   name: 'Jane Doe',
   email: 'jane@example.com'
 })`}</pre>
+                  </div>
                 </div>
-              </div>
+              </motion.div>
             </div>
 
-            <div className="bg-gradient-to-br from-blue-50 to-orange-50 rounded-2xl p-8">
-              <h3 className="text-2xl font-semibold mb-6 text-center">That&apos;s it! NOORMME automatically:</h3>
-              <div className="space-y-4">
+            <motion.div 
+              initial={{ opacity: 0, x: 20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+              className="card glass border-0 shadow-2xl p-12"
+            >
+              <h3 className="text-2xl font-bold mb-8 text-center text-foreground">That&apos;s it! NOORMME automatically:</h3>
+              <div className="space-y-6">
                 {[
                   "✅ Discovers all tables, columns, and relationships",
                   "✅ Generates TypeScript interfaces for complete type safety", 
@@ -545,15 +665,17 @@ const newUser = await userRepo.create({
                   <motion.div
                     key={index}
                     initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
+                    whileInView={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.6, delay: index * 0.1 }}
-                    className="flex items-center text-gray-700"
+                    viewport={{ once: true }}
+                    className="flex items-center text-foreground group"
                   >
-                    <span className="text-sm">{item}</span>
+                    <div className="w-2 h-2 bg-gradient-to-r from-brand-500 to-accent-500 rounded-full mr-4 group-hover:scale-150 transition-transform duration-300"></div>
+                    <span className="text-base font-medium">{item}</span>
                   </motion.div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
