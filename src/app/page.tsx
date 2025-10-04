@@ -167,7 +167,7 @@ npx noormme watch --notify`
           <div className="container-fluid">
             <div className="flex justify-between items-center h-16">
               <div className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-accent-500 rounded-xl flex items-center justify-center shadow-lg">
+                <div className="w-10 h-10 bg-gradient-to-br from-brand-500 to-orange-500 rounded-xl flex items-center justify-center shadow-lg">
                   <Database className="w-6 h-6 text-white" />
                 </div>
                 <span className="text-2xl font-bold gradient-text tracking-tight">NOORMME</span>
@@ -285,7 +285,7 @@ npx noormme watch --notify`
                 whileHover={{ scale: 1.05, y: -2 }}
                 className="flex items-center px-6 py-3 glass rounded-xl shadow-lg border border-white/20 interactive-card"
               >
-                <Star className="w-5 h-5 text-accent-500 mr-3" />
+                <Star className="w-5 h-5 text-orange-500 mr-3" />
                 <span className="text-sm font-semibold">npm version</span>
               </motion.div>
               <motion.div 
@@ -326,7 +326,7 @@ npx noormme watch --notify`
 
       {/* Philosophy Section */}
       <section className="section-padding relative">
-        <div className="absolute inset-0 bg-gradient-to-br from-brand-50 via-accent-50 to-brand-50"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-brand-50 via-orange-50 to-brand-50"></div>
         <div className="container-fluid relative z-10">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
@@ -487,7 +487,7 @@ npx noormme watch --notify`
                 whileHover={{ scale: 1.05, y: -5 }}
                 className="card p-8 shadow-lg hover:shadow-2xl transition-all duration-300 interactive-card group"
               >
-                <div className="w-16 h-16 bg-gradient-to-br from-brand-500 to-accent-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
+                <div className="w-16 h-16 bg-gradient-to-br from-brand-500 to-orange-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300">
                   <feature.icon className="w-8 h-8 text-white" />
                 </div>
                 <h3 className="text-xl font-bold mb-4 text-foreground">{feature.title}</h3>
@@ -525,7 +525,7 @@ npx noormme watch --notify`
                 viewport={{ once: true }}
               >
                 <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
-                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">1</span>
+                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-orange-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">1</span>
                   Install
                 </h3>
                 <div className="relative group">
@@ -553,7 +553,7 @@ npx noormme watch --notify`
                 viewport={{ once: true }}
               >
                 <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
-                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">2</span>
+                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-orange-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">2</span>
                   Connect to Your Database
                 </h3>
                 <div className="relative group">
@@ -599,7 +599,7 @@ await db.initialize()`}</pre>
                 viewport={{ once: true }}
               >
                 <h3 className="text-2xl font-bold mb-6 text-foreground flex items-center">
-                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-accent-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">3</span>
+                  <span className="w-8 h-8 bg-gradient-to-br from-brand-500 to-orange-500 rounded-full flex items-center justify-center text-white text-sm font-bold mr-4">3</span>
                   Start Using Auto-Generated Repositories
                 </h3>
                 <div className="relative group">
@@ -670,7 +670,7 @@ const newUser = await userRepo.create({
                     viewport={{ once: true }}
                     className="flex items-center text-foreground group"
                   >
-                    <div className="w-2 h-2 bg-gradient-to-r from-brand-500 to-accent-500 rounded-full mr-4 group-hover:scale-150 transition-transform duration-300"></div>
+                    <div className="w-2 h-2 bg-gradient-to-r from-brand-500 to-orange-500 rounded-full mr-4 group-hover:scale-150 transition-transform duration-300"></div>
                     <span className="text-base font-medium">{item}</span>
                   </motion.div>
                 ))}
